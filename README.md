@@ -19,7 +19,7 @@ The purpose of this site is to increase public access to climate risk data while
 
 - Annual mean temperature [[NEX-GDDP-CMIP6]](https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6)
 - Hot days (days over 90°F) [[NEX-GDDP-CMIP6]](https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6)
-- Lethal heat [Woodwell]
+- Lethal heat [Woodwell](https://github.com/WoodwellRisk/lethal_heat)
 - Warm nights (nights over 20°C) [[NEX-GDDP-CMIP6]](https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6)
 
 ### Coastal risk
