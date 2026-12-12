@@ -1,16 +1,16 @@
 import { Tag } from '@carbonplan/components';
 import { saveAs } from 'file-saver';
 
-import useStore from '../../store/index';
+import { useStore } from '../../store/index';
 
 const DownloadBarData = ({ data, fileType }) => {
   const risk = useStore((state) => state.risk);
-  const band = useStore((state) => state.band);
+  // const band = useStore((state) => state.band);
   const riskBands = useStore((state) => state.riskBands);
   const crop = useStore((state) => state.crop);
-  const riskTitle = useStore((state) => state.riskTitle)().toLowerCase();
-  const bandLabel = useStore((state) => state.bandLabel)().toLowerCase();
-  const chartLabel = useStore((state) => state.chartLabel)();
+  const riskTitle = useStore((state) => state.riskTitle()).toLowerCase();
+  const bandLabel = useStore((state) => state.bandLabel()).toLowerCase();
+  const chartLabel = useStore((state) => state.chartLabel());
   const regionData = useStore((state) => state.regionData);
   const region = regionData['coordinates'];
   const now = new Date().toGMTString();

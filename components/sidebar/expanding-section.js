@@ -2,7 +2,6 @@
 // https://github.com/carbonplan/prototype-maps/blob/6f867bfe6731c5c880f6ebf3ea36c8b3efe2809e/components/expanding-section.js
 
 import { Expander } from '@carbonplan/components';
-import { useState } from 'react';
 import { Box, Flex } from 'theme-ui';
 
 const sx = {

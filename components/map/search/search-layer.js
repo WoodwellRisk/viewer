@@ -3,7 +3,7 @@ import { Badge, Box, useThemeUI } from 'theme-ui';
 import { useMapbox } from '@carbonplan/maps';
 import { v4 as uuidv4 } from 'uuid';
 
-import useStore from '../../store/index';
+import { useStore } from '../../store/index';
 
 const SearchLayer = ({ id, source, color, minZoom = 0, maxZoom = 8.9, opacity = 1, type }) => {
   const { theme } = useThemeUI();

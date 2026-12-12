@@ -6,9 +6,9 @@ import Menu from './menu';
 import Layers from './layers';
 import ExpandingSection from './expanding-section';
 import Overlays from './overlays';
-import Charts from './charts/index';
+import Charts from '../charts/index';
 
-import useStore from '../store/index';
+import { useStore } from '../store/index';
 
 const Sidebar = () => {
   const showRegionPicker = useStore((state) => state.showRegionPicker);
@@ -61,10 +61,11 @@ const Sidebar = () => {
       transform: showAbout ? 'scaleX(-1)' : 'scaleX(1)',
     },
     charts: {
-      mb: [5],
+      // mb: [5],
       mx: 'auto',
       width: '100%',
-      height: '300px',
+      // height: '300px',
+      height: 'auto',
     },
   };
 
@@ -76,7 +77,7 @@ const Sidebar = () => {
         <Menu visible={showMenu} />
 
         <Box as="h2" onClick={() => setShowAbout(!showAbout)} sx={sx['expand-section']}>
-          ABOUT THIS SITE <Text sx={sx.arrow}>→</Text>
+          About this site <Text sx={sx.arrow}>→</Text>
         </Box>
         <SidebarDivider sx={{ width: '100%', ml: 0, my: 4 }} />
 

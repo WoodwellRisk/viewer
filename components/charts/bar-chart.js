@@ -1,48 +1,33 @@
 import { useMemo } from 'react';
+import { useShallow } from 'zustand/shallow';
 import { Box } from 'theme-ui';
 import { AxisLabel, Chart, Grid, Plot, Ticks, TickLabels } from '@carbonplan/charts';
-
 import Bar from './bar';
-import DownloadBarData from './download-bar-data';
 
 import * as d3 from 'd3';
 
-import useStore from '../../store/index';
+import { useStore } from '../store/index';
 
 // Next step: move towards processing all warming levels / time periods at the same time
 // so that users can download all of the data for the bar chart.
 // https://github.com/WoodwellRisk/drought-monitor/blob/react-v1/components/sidebar/charts/density-plot.js
 const BarChart = () => {
-  const clim = useStore((state) => state.clim)();
+  const clim = useStore(useShallow((state) => state.clim()));
   const risk = useStore((state) => state.risk);
   const band = useStore((state) => state.band);
-  const chartLabel = useStore((state) => state.chartLabel)();
+  const chartLabel = useStore((state) => state.chartLabel());
   const crop = useStore((state) => state.crop);
   const regionData = useStore((state) => state.regionData);
 
   const sx = {
     chart: {
-      mt: [4],
-      mx: 'auto',
       width: '100%',
-      height: '250px',
-    },
-    'data-download': {
-      ml: [0],
-      mb: [2],
-      mt: [3],
-      pl: [0],
-      // textAlign: 'right',
+      height: '100%',
     },
   };
 
-  if (!regionData || !regionData[risk]) {
-    // ex: if(!'drought' or Object["drought"]) {...}
-    return;
-  }
-
-  let lat = regionData.coordinates.lat;
-  let lon = regionData.coordinates.lon;
+  const hasData = Boolean(regionData && regionData[risk]);
+  const data = hasData ? (risk.startsWith('cf') ? regionData[risk][crop] : regionData[risk]) : null;
 
   let min = clim[0];
   let max = clim[1];
@@ -76,21 +61,13 @@ const BarChart = () => {
 
   const bin = d3.bin().domain(variableRange).thresholds(binEdges);
 
-  const xMin = risk == 'tavg' ? min - 2.5 : min - binWidth;
-  const xMax = risk == 'tavg' ? max + 5 : max + binWidth;
-
   // for some layers, there are values that are above the ranges in climRanges, where I created a "truncated" colormap.
   // so for anything above or below those ranges, there is "no data" to show in the histogram.
   // i solved this by setting values above and below the colormap values to the min / max of climRanges.
   // https://stackoverflow.com/questions/22311544/get-indices-indexes-of-all-occurrences-of-an-element-in-an-array
-  let data;
-  if (risk.startsWith('cf')) {
-    data = regionData[risk][crop];
-  } else {
-    data = regionData[risk];
-  }
-
   let binnedData = useMemo(() => {
+    if (!data) return {};
+
     let bands = Object.keys(data).sort();
     let binnedData = {};
 
@@ -144,6 +121,8 @@ const BarChart = () => {
   }, [data]);
 
   let plotData = binnedData[band];
+  const xMin = risk == 'tavg' ? min - 2.5 : min - binWidth;
+  const xMax = risk == 'tavg' ? max + 5 : max + binWidth;
 
   return (
     <>
@@ -154,15 +133,12 @@ const BarChart = () => {
           <TickLabels left bottom />
           <AxisLabel left>Percent</AxisLabel>
           <AxisLabel bottom>{chartLabel}</AxisLabel>
-          <Plot>
-            <Bar data={plotData} strokeWidth={0.5} />
-          </Plot>
+          {plotData && (
+            <Plot>
+              <Bar data={plotData} strokeWidth={0.5} />
+            </Plot>
+          )}
         </Chart>
-
-        <Box sx={sx['data-download']}>
-          Download data: <DownloadBarData data={binnedData} fileType={'CSV'} /> /{' '}
-          <DownloadBarData data={binnedData} fileType={'JSON'} />
-        </Box>
       </Box>
     </>
   );

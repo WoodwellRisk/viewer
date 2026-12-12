@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { Box, Text, useThemeUI } from 'theme-ui';
 
-import useStore from '../../store/index';
+import { useStore } from '../../store/index';
 
 const SearchResults = () => {
   const { theme } = useThemeUI();

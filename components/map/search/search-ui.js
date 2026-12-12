@@ -7,7 +7,7 @@ import SearchBox from './search-box';
 import SearchBoxCoords from './search-box-coords';
 import SearchResults from './search-results';
 
-import useStore from '../../store/index';
+import { useStore } from '../../store/index';
 
 const SearchUI = () => {
   const { theme } = useThemeUI();

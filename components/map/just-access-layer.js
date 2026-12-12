@@ -2,7 +2,7 @@ import { useEffect, useCallback, useRef } from 'react';
 import { useMapbox } from '@carbonplan/maps';
 import mapboxgl from 'mapbox-gl';
 
-import useStore from '../store/index';
+import { useStore } from '../store/index';
 
 const updatePaintProperty = (map, id, key, value) => {
   if (map.getLayer(id)) {

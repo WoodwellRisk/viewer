@@ -1,7 +1,7 @@
 import { Box, Flex, Text, useThemeUI } from 'theme-ui';
 import { Toggle } from '@carbonplan/components';
 
-import useStore from '../store/index';
+import { useStore } from '../store/index';
 
 const Overlays = () => {
   const { theme } = useThemeUI();

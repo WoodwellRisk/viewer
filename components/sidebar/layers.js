@@ -5,7 +5,8 @@ import { Badge, Colorbar, Filter, Link, Slider } from '@carbonplan/components';
 
 import useCustomColormap from '../store/use-custom-colormap';
 import Info from './info';
-import useStore from '../store/index';
+
+import { useStore } from '../store/index';
 
 const Layers = () => {
   // state variables for risk categories

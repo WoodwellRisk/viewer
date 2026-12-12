@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { useThemeUI } from 'theme-ui';
 import { useChart } from '@carbonplan/charts';
 

@@ -19,7 +19,7 @@ const NEX_URL =
 const AGMIP_URL = 'https://agmip.org/';
 const MAPSPAM_URL = 'https://www.mapspam.info/';
 
-const useStore = create((set, get) => ({
+export const useStore = create((set, get) => ({
   // map container state
   zoom: 1,
   setZoom: (zoom) => set({ zoom }),
@@ -62,8 +62,18 @@ const useStore = create((set, get) => ({
   showRegionPicker: false,
   setShowRegionPicker: (showRegionPicker) => set({ showRegionPicker }),
 
-  chartTypes: { bar: true, timeseries: false },
-  setChartTypes: (chartTypes) => set({ chartTypes }),
+  chartTypeOptions: { bar: true, timeseries: false },
+  setChartTypeOptions: (chartTypeOptions) => set({ chartTypeOptions }),
+  chartType: () => {
+    const { chartTypeOptions } = get();
+    return Object.keys(chartTypeOptions).find((key) => chartTypeOptions[key]) ?? 'bar';
+  },
+
+  gintoUri: null,
+  setGintoUri: (gintoUri) => set({ gintoUri }),
+
+  gemeliUri: null,
+  setGemeliUri: (gemeliUri) => set({ gemeliUri }),
 
   showOceanMask: true,
   setShowOceanMask: (showOceanMask) => set({ showOceanMask }),
@@ -827,5 +837,3 @@ const useStore = create((set, get) => ({
   validLongitude: true,
   setValidLongitude: (validLongitude) => set({ validLongitude }),
 }));
-
-export default useStore;

@@ -6,7 +6,7 @@ import { useMapbox } from '@carbonplan/maps';
 import { XCircle } from '@carbonplan/icons';
 import SearchUI from './search-ui';
 
-import useStore from '../../store/index';
+import { useStore } from '../../store/index';
 
 const Search = () => {
   const { map } = useMapbox();

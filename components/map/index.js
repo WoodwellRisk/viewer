@@ -17,7 +17,7 @@ import Search from './search/index';
 import Spinner from './search/spinner';
 import SearchLayer from './search/search-layer';
 
-import useStore from '../store/index';
+import { useStore } from '../store/index';
 
 const Map = ({ mobile }) => {
   const { theme } = useThemeUI();

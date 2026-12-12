@@ -1,7 +1,7 @@
 import { Tag } from '@carbonplan/components';
 import { saveAs } from 'file-saver';
 
-import useStore from '../../store/index';
+import { useStore } from '../../store/index';
 
 const DownloadTimeseriesData = ({ data, fileType }) => {
   const risk = useStore((state) => state.risk);

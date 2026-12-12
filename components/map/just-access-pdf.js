@@ -1,6 +1,6 @@
 import { Box, Embed, IconButton } from 'theme-ui';
 
-import useStore from '../store/index';
+import { useStore } from '../store/index';
 
 const PDF = () => {
   const setShowReport = useStore((store) => store.setShowReport);

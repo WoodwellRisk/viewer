@@ -1,7 +1,7 @@
 import { Input, useThemeUI } from 'theme-ui';
 import { searchArray } from './places';
 
-import useStore from '../../store/index';
+import { useStore } from '../../store/index';
 
 // Adapted from Carbonplan's <Input /> component:
 // https://github.com/carbonplan/components/blob/main/src/input.js

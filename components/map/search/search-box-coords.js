@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Badge, Box, Input, Text, useThemeUI } from 'theme-ui';
 
-import useStore from '../../store/index';
+import { useStore } from '../../store/index';
 
 const SearchBoxCoords = () => {
   const { theme } = useThemeUI();

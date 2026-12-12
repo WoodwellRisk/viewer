@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useMapbox } from '@carbonplan/maps';
 
-import useStore from '../store/index';
+import { useStore } from '../store/index';
 
 const LayerOrder = () => {
   const { map } = useMapbox();

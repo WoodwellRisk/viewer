@@ -1,36 +1,26 @@
+import { useMemo } from 'react';
 import { Box } from 'theme-ui';
+import { useShallow } from 'zustand/shallow';
 import { AxisLabel, Chart, Circle, Grid, Line, Plot, Ticks, TickLabels } from '@carbonplan/charts';
 
-import DownloadTimeseriesData from './download-timeseries-data';
+import { useStore } from '../store/index';
 
-import useStore from '../../store/index';
-
-const Timeseries = ({ data }) => {
+export default function Timeseries() {
   const risk = useStore((state) => state.risk);
   const band = useStore((state) => state.band);
+  const crop = useStore((state) => state.crop);
   const riskOptions = useStore((state) => state.riskOptions);
-  const bands = riskOptions[risk]['bands'];
-  const bandLabel = useStore((state) => state.bandLabel)();
-  const riskLabels = useStore((state) => state.riskLabels)();
-  const chartLabel = useStore((state) => state.chartLabel)();
-  const clim = useStore((state) => state.clim)();
+  const bandLabel = useStore(useShallow((state) => state.bandLabel()));
+  const riskLabels = useStore(useShallow((state) => state.riskLabels()));
+  const chartLabel = useStore(useShallow((state) => state.chartLabel()));
+  const clim = useStore(useShallow((state) => state.clim()));
   const sliding = useStore((state) => state.sliding);
+  const regionData = useStore((state) => state.regionData);
 
   const sx = {
     chart: {
-      mt: [3],
-      mx: 'auto',
       width: '100%',
-      height: '250px',
-    },
-    label: {
-      fontSize: [2, 2, 2, 3],
-      fontFamily: 'heading',
-      letterSpacing: 'smallcaps',
-      textTransform: 'uppercase',
-      mt: [4],
-      ml: [2],
-      pl: [6],
+      height: '100%',
     },
     chartWarning: {
       height: '100%',
@@ -44,16 +34,32 @@ const Timeseries = ({ data }) => {
       borderColor: 'red',
       borderRadius: '4px',
     },
-    'data-download': {
-      ml: [0],
-      mb: [2],
-      mt: [3],
-      pl: [0],
-      // textAlign: 'right',
-    },
   };
 
-  const plotData = bands.map((b) => [b, data[b]]);
+  const bands = riskOptions[risk]['bands'];
+  const hasData = Boolean(
+    regionData && regionData[risk] && bands && (!risk.startsWith('cf') || regionData[risk][crop])
+  );
+
+  const data = hasData ? (risk.startsWith('cf') ? regionData[risk][crop] : regionData[risk]) : null;
+
+  let chartData = useMemo(() => {
+    if (!data) return {};
+
+    let lineData = {};
+    bands.forEach((b) => {
+      let filteredData = data[b]?.filter((d) => d !== 9.969209968386869e36);
+      const average = filteredData.reduce((a, b) => a + b, 0) / filteredData.length;
+      lineData[b] = average;
+    });
+    return lineData;
+  }, [data, bands]);
+
+  if (!hasData) {
+    return null;
+  }
+
+  const plotData = bands.map((b) => [b, chartData[b]]);
 
   return (
     <>
@@ -100,20 +106,13 @@ const Timeseries = ({ data }) => {
 
                 {/* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every */}
                 {!plotData.every((value) => isNaN(value[1])) && (
-                  <Circle x={band} y={data[band]} size={8} />
+                  <Circle x={band} y={chartData[band]} size={8} />
                 )}
               </Plot>
             </Chart>
-
-            <Box sx={sx['data-download']}>
-              Download data: <DownloadTimeseriesData data={plotData} fileType={'CSV'} /> /{' '}
-              <DownloadTimeseriesData data={plotData} fileType={'JSON'} />
-            </Box>
           </>
         )}
       </Box>
     </>
   );
-};
-
-export default Timeseries;
+}
