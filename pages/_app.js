@@ -1,6 +1,7 @@
 import { ThemeUIProvider } from 'theme-ui';
 import '@carbonplan/components/globals.css';
 import './stylesheet.css';
+import "mapbox-gl/dist/mapbox-gl.css";
 import theme from '@carbonplan/theme';
 import { GoogleAnalytics } from '@next/third-parties/google';
 
