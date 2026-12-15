@@ -1,6 +1,5 @@
 import { useMapbox } from "@carbonplan/maps";
 import { usePathname } from "next/navigation";
-import { useRouter } from "next/router";
 import { useEffect, useRef } from "react";
 
 import { useStore } from "../store/index";
@@ -97,7 +96,6 @@ const getInitialCenter = (url) => {
 
 const Router = () => {
 	const { map } = useMapbox();
-	const router = useRouter();
 	const pathname = usePathname();
 	const initialized = useRef(false);
 
@@ -192,8 +190,8 @@ const Router = () => {
 				",",
 			);
 		if (window.location.pathname + window.location.search === nextUrl) return;
-		router.replace(nextUrl, undefined, { shallow: true });
-	}, [category, risk, zoom, center, pathname, router]);
+		window.history.replaceState(null, "", nextUrl);
+	}, [category, risk, zoom, center, pathname]);
 
 	return null;
 };
