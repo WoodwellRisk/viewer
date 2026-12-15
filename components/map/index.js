@@ -260,7 +260,7 @@ const RiskMap = ({ mobile }) => {
 					/>
 				)}
 
-				{!mobile && showJustAccess && <JustAccessLayer theme={theme} />}
+				{!mobile && showJustAccess && <JustAccessLayer />}
 
 				<Ruler mobile={mobile} />
 

@@ -1,6 +1,7 @@
 import { useMapbox } from "@carbonplan/maps";
 import mapboxgl from "mapbox-gl";
 import { useEffect, useRef } from "react";
+import { useThemeUI } from "theme-ui";
 
 import { useStore } from "../store/index";
 
@@ -14,8 +15,10 @@ const updatePaintProperty = (map, id, key, value) => {
 // https://docs.mapbox.com/mapbox-gl-js/example/popup-on-hover/
 // https://docs.mapbox.com/help/tutorials/create-interactive-hover-effects-with-mapbox-gl-js/
 // https://www.woodwellclimate.org/project/just-access/completed-assessments/
-const JustAccess = ({ theme }) => {
+const JustAccess = () => {
 	const { map } = useMapbox();
+	const { theme } = useThemeUI();
+
 	const zoom = useStore((state) => state.zoom);
 	const setReportURL = useStore((state) => state.setReportURL);
 	const setShowReport = useStore((state) => state.setShowReport);
@@ -23,6 +26,11 @@ const JustAccess = ({ theme }) => {
 	const hoverPolygonId = useRef(null);
 	const hoverPointId = useRef(null);
 	const popupRef = useRef(null);
+
+	const themeRef = useRef(theme);
+	useEffect(() => {
+		themeRef.current = theme;
+	}, [theme]);
 
 	useEffect(() => {
 		if (!map) return;
@@ -55,6 +63,8 @@ const JustAccess = ({ theme }) => {
 
 	useEffect(() => {
 		if (!map) return;
+
+		const theme = themeRef.current;
 
 		const onReportClick = (event) => {
 			// https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset
@@ -322,12 +332,12 @@ const JustAccess = ({ theme }) => {
 			popupRef.current?.remove();
 
 			if (!removed.current) {
-				map.removeLayer("just-access-fill");
-				map.removeLayer("just-access-line");
-				map.removeLayer("just-access-points");
+				for (const id of ["just-access-fill", "just-access-line", "just-access-points"]) {
+					if (map.getLayer(id)) map.removeLayer(id);
+				}
 			}
 		};
-	}, [map, theme, setShowReport, setReportURL]);
+	}, [map, setShowReport, setReportURL]);
 
 	return null;
 };
