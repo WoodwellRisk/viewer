@@ -1,7 +1,9 @@
 repos:
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v3.1.0
+  - repo: local
     hooks:
-      - id: prettier
-        types_or: [javascript, jsx, css, json, markdown]
-        args: [--write] 
+      - id: local-biome-check
+        name: biome check
+        # https://biomejs.dev/configuration/integrate-with-vcs/#pre-commit
+        entry: npx @biomejs/biome check --write --files-ignore-unknown=true --no-errors-on-unmatched
+        language: system
+        types: [text]

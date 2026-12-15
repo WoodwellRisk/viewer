@@ -6,11 +6,11 @@ on:
   push:
     branches: ["main"]
     paths-ignore:
-      - 'README.md'
-      - 'LICENSE'
-      - '.github/workflows/format-code.yml'
-      - '.pre-commit-config.yaml'
-      - '.prettierrc'
+      - "README.md"
+      - "LICENSE"
+      - ".github/workflows/ci.yml"
+      - ".pre-commit-config.yaml"
+      - "biome.json"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -47,7 +47,7 @@ jobs:
             echo "Unable to determine package manager"
             exit 1
           fi
-      - name: Setup Node
+      - name: Set up Node
         uses: actions/setup-node@v6
         with:
           node-version: "24"

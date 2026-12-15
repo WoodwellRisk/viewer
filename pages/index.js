@@ -1,30 +1,30 @@
-import { useEffect, useState } from 'react';
-import { useColorMode, Box } from 'theme-ui';
-import { useBreakpointIndex } from '@theme-ui/match-media';
+import { useBreakpointIndex } from "@theme-ui/match-media";
+import { useEffect, useState } from "react";
+import { Box, useColorMode } from "theme-ui";
 
-import { Desktop, Meta, Mobile } from '../components/view/index';
+import { Desktop, Meta, Mobile } from "../components/view/index";
 
 function Index() {
-  const isWide = useBreakpointIndex() > 0;
-  const [expanded, setExpanded] = useState(false);
-  const [colorMode, setColorMode] = useColorMode();
+	const isWide = useBreakpointIndex() > 0;
+	const [expanded, _setExpanded] = useState(false);
+	const [_colorMode, setColorMode] = useColorMode();
 
-  useEffect(() => {
-    setColorMode('light');
-  }, []);
+	useEffect(() => {
+		setColorMode("light");
+	}, [setColorMode]);
 
-  return (
-    <>
-      <Meta />
+	return (
+		<>
+			<Meta />
 
-      {isWide && <Desktop />}
-      {!isWide && (
-        <Box sx={{ display: ['initial', 'none', 'none', 'none'], overflow: 'hidden' }}>
-          <Mobile expanded={expanded} />
-        </Box>
-      )}
-    </>
-  );
+			{isWide && <Desktop />}
+			{!isWide && (
+				<Box sx={{ display: ["initial", "none", "none", "none"], overflow: "hidden" }}>
+					<Mobile expanded={expanded} />
+				</Box>
+			)}
+		</>
+	);
 }
 
 export default Index;

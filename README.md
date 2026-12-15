@@ -50,7 +50,7 @@ If you are considering making suggested changes to the codebase, please install 
 pip install pre-commit
 ```
 
-Then, you can initialize the code formatting hooks we set up with `prettier` like so:
+Then, you can initialize the code formatting hooks we set up with `biome` like so:
 
 ```
 pre-commit install
@@ -62,9 +62,22 @@ pre-commit install
 pre-commit run --all-files
 ```
 
+If you would like to run the `pre-commit` hooks for just a subset of files, you can run:
+
+```
+pre-commit run --files FILENAME
+pre-commit run --files FILENAME1 FILENAME2
+```
+
+Or:
+
+```
+pre-commit run --files $(git ls-files FOLDER/)
+```
+
 ## Acknowledgements
 
-This site's interface and functionality rely heavily on code developed by [CarbonPlan](https://carbonplan.org/). Specifically, we used the [`maps`](https://github.com/carbonplan/maps), [`components`](https://github.com/carbonplan/components), and [`layouts`](https://github.com/carbonplan/layouts) libraries. We took inspiration from CarbonPlan's [`forest-risks-web`](https://github.com/carbonplan/forest-risks-web) code repository to create an updated and modified user interface for this data viewer. Additionally, we modified the `<ExpandingSection />` component from the <a href="https://github.com/carbonplan/prototype-maps" target="_blank">`prototype-maps`</a> repository. You can read more about CarbonPlan's research and software development work [here](https://carbonplan.org/research).
+This site's interface and functionality rely heavily on code developed by [CarbonPlan](https://carbonplan.org/). Specifically, we used the [`maps`](https://github.com/carbonplan/maps), [`components`](https://github.com/carbonplan/components), and [`layouts`](https://github.com/carbonplan/layouts) libraries. You can read more about CarbonPlan's research and software development work [here](https://carbonplan.org/research).
 
 This repository contains code from the CarbonPlan `components` package. Copyright (c) 2020 CarbonPlan, distributed under a MIT License.
 
