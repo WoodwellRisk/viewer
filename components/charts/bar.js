@@ -1,74 +1,76 @@
-import { memo, useMemo } from 'react';
-import { useThemeUI } from 'theme-ui';
-import { useChart } from '@carbonplan/charts';
+import { useChart } from "@carbonplan/charts";
+import { memo, useMemo } from "react";
+import { useThemeUI } from "theme-ui";
 
-const Bar = ({ data, width = 0.8, direction = 'vertical', color = 'primary', ...props }) => {
-  const { x: _x, y: _y } = useChart();
-  const { theme } = useThemeUI();
+const Bar = ({ data, width = 0.8, direction = "vertical", color = "primary", ...props }) => {
+	const { x: _x, y: _y } = useChart();
+	const { theme } = useThemeUI();
 
-  const flipped = direction === 'horizontal';
+	const flipped = direction === "horizontal";
 
-  const xValues = data.map((d) => d[0]);
-  const minDelta = useMemo(
-    () =>
-      xValues
-        .sort()
-        .slice(1)
-        .reduce((min, el, i) => {
-          const transform = flipped ? _y : _x;
-          const diff = Math.abs(transform(el) - transform(xValues[i]));
-          if (typeof min !== 'number' || diff < min) {
-            return diff;
-          } else {
-            return min;
-          }
-        }, null),
+	const xValues = data.map((d) => d[0]);
+	const minDelta = useMemo(
+		() =>
+			xValues
+				.sort()
+				.slice(1)
+				.reduce((min, el, i) => {
+					const transform = flipped ? _y : _x;
+					const diff = Math.abs(transform(el) - transform(xValues[i]));
+					if (typeof min !== "number" || diff < min) {
+						return diff;
+					} else {
+						return min;
+					}
+				}, null),
 
-    [xValues.join(',')]
-  );
-  const fixedWidth = minDelta * width;
-  if (Array.isArray(color) && color.length !== data.length) {
-    throw new Error(
-      `Unexpected color array provided. Expected length ${data.length}, received length ${color.length}`
-    );
-  }
+		[_x, _y, xValues, flipped],
+	);
 
-  return (
-    <>
-      {data.map((d, i) => {
-        const fixedPosition = flipped ? _y(d[0]) : _x(d[0]);
-        const varying = [d.length === 3 ? d[1] : 0, d[d.length - 1]];
-        const varyingPositions = varying.map(flipped ? _x : _y);
-        const lower = Math.min(...varyingPositions);
-        const upper = Math.max(...varyingPositions);
+	const fixedWidth = minDelta * width;
+	if (Array.isArray(color) && color.length !== data.length) {
+		throw new Error(
+			`Unexpected color array provided. Expected length ${data.length}, received length ${color.length}`,
+		);
+	}
 
-        const position = [`${fixedPosition - fixedWidth / 2}`, `${lower}`]; // x, y
-        const dimensions = [fixedWidth, `${upper - lower}`]; // width, height
+	return (
+		<>
+			{data.map((d, i) => {
+				const fixedPosition = flipped ? _y(d[0]) : _x(d[0]);
+				const varying = [d.length === 3 ? d[1] : 0, d[d.length - 1]];
+				const varyingPositions = varying.map(flipped ? _x : _y);
+				const lower = Math.min(...varyingPositions);
+				const upper = Math.max(...varyingPositions);
 
-        if (flipped) {
-          position.reverse();
-          dimensions.reverse();
-        }
+				const position = [`${fixedPosition - fixedWidth / 2}`, `${lower}`]; // x, y
+				const dimensions = [fixedWidth, `${upper - lower}`]; // width, height
 
-        const [x, y] = position;
-        const [width, height] = dimensions;
+				if (flipped) {
+					position.reverse();
+					dimensions.reverse();
+				}
 
-        const colorString = typeof color === 'string' ? color : color[i];
-        const fill = theme.rawColors[colorString] || colorString;
+				const [x, y] = position;
+				const [width, height] = dimensions;
 
-        return (
-          <path
-            key={i}
-            d={`M ${x} ${y} h ${width} v ${height} h -${width} Z`}
-            fill={fill}
-            stroke={theme.colors.muted}
-            strokeWidth={10}
-            {...props}
-          />
-        );
-      })}
-    </>
-  );
+				const colorString = typeof color === "string" ? color : color[i];
+				const fill = theme.rawColors[colorString] || colorString;
+
+				return (
+					<path
+						// biome-ignore lint/suspicious/noArrayIndexKey: paths are stateless and fully derived from their data row
+						key={i}
+						d={`M ${x} ${y} h ${width} v ${height} h -${width} Z`}
+						fill={fill}
+						stroke={theme.colors.muted}
+						strokeWidth={10}
+						{...props}
+					/>
+				);
+			})}
+		</>
+	);
 };
 
 export default memo(Bar);

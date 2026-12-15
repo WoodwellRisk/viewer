@@ -50,7 +50,7 @@ If you are considering making suggested changes to the codebase, please install 
 pip install pre-commit
 ```
 
-Then, you can initialize the code formatting hooks we set up with `prettier` like so:
+Then, you can initialize the code formatting hooks we set up with `biome` like so:
 
 ```
 pre-commit install
@@ -60,6 +60,19 @@ pre-commit install
 
 ```
 pre-commit run --all-files
+```
+
+If you would like to run the `pre-commit` hooks for just a subset of files, you can run:
+
+```
+pre-commit run --files FILENAME
+pre-commit run --files FILENAME1 FILENAME2
+```
+
+Or:
+
+```
+pre-commit run --files $(git ls-files FOLDER/)
 ```
 
 ## Acknowledgements
